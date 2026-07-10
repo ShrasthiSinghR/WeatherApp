@@ -1,16 +1,86 @@
-# React + Vite
+# 🌤️ Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple, clean weather app built with React and Material UI. Search for any city and get real-time weather info including temperature, humidity, and min/max temps.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 🔍 Search weather by city name
+- 🌡️ Displays current temperature, "feels like" temperature, min/max temp
+- 💧 Shows humidity
+- 🎨 Clean UI built with Material UI (MUI) components
+- ⚡ Fast dev experience powered by Vite
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** – UI library
+- **Vite** – build tool and dev server
+- **Material UI (MUI)** – component library for styling
+- **OpenWeatherMap API** – weather data source
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Prerequisites
+
+- Node.js installed on your machine
+- An API key from [OpenWeatherMap](https://openweathermap.org/api)
+
+### Installation
+
+1. Clone the repository
+   ```bash
+   git clone https://github.com/ShrasthiSinghR/weather-app.git
+   cd weather-app
+   ```
+
+2. Install dependencies
+   ```bash
+   npm install
+   ```
+
+3. Add your OpenWeatherMap API key
+   
+   Create a `.env` file in the root folder and add:
+   ```
+   VITE_API_KEY=your_api_key_here
+   ```
+
+4. Start the development server
+   ```bash
+   npm run dev
+   ```
+
+5. Open the app in your browser at `http://localhost:5173`
+
+## Project Structure
+
+```
+src/
+├── App.jsx          # Root component
+├── WeatherApp.jsx    # Main app logic, holds weather state
+├── SearchBox.jsx      # City search input and API call
+├── InfoBox.jsx         # Displays weather info in a card
+└── InfoBox.css
+```
+
+## How It Works
+
+1. User enters a city name in the search box
+2. On submit, the app fetches weather data from the OpenWeatherMap API
+3. The returned data (temperature, humidity, weather description, etc.) is stored in state
+4. `InfoBox` displays the data in a styled MUI card
+
+## Future Improvements
+
+- [ ] 5-day forecast view
+- [ ] Dark mode toggle
+- [ ] Search history / recent cities
+- [ ] Geolocation-based weather (auto-detect user's city)
+- [ ] Loading and error states for failed API calls
+
+## Author
+
+Built by Shrasthi Singh 💙
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
